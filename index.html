@@ -1,432 +1,296 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive,nocache">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#07080a">
-<title>Premium Quality Content</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<title>YATRI Mock Hub – Private Access</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  :root{
-    --bg:#07080a;
-    --panel:#0f1116;
-    --panel2:#14171e;
-    --line:rgba(255,255,255,.075);
-    --line2:rgba(255,255,255,.12);
-    --txt:#f2f4f8;
-    --dim:#8b93a3;
-    --dim2:#6b7280;
-    --gold:#e8c477;
-    --gold2:#f7e3b4;
-    --gold3:#b98f3f;
+  :root {
+    --bg1: #2a1f0c;
+    --bg2: #0a0e1a;
+    --gold1: #f6e3a8;
+    --gold2: #e2b95a;
+    --gold3: #c9964a;
+    --ink: #f4ecd8;
+    --muted: #9aa0b0;
+    --card: #11182b;
+    --line: rgba(226, 185, 90, .22);
   }
-  html,body{min-height:100%}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg);color:var(--txt);
-    padding:0 0 40px;position:relative;overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.5;
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 50% -80px, var(--bg1), transparent 70%),
+      linear-gradient(180deg, #0f1424 0%, var(--bg2) 60%, #070a14 100%);
+    background-attachment: fixed;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
+  .wrap { max-width: 460px; margin: 0 auto; }
 
-  /* ---------- ambient ---------- */
-  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .glow{position:absolute;border-radius:50%;filter:blur(100px)}
-  .g1{width:560px;height:560px;background:#3d2c0d;opacity:.55;top:-280px;left:50%;transform:translateX(-50%)}
-  .g2{width:420px;height:420px;background:#102b45;opacity:.4;bottom:-220px;right:-160px}
-  .grain{
-    position:absolute;inset:0;opacity:.035;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(145deg, var(--gold1), var(--gold3));
+    display: grid; place-items: center; color: #3a2a08; font-size: 20px;
+    box-shadow: 0 6px 22px rgba(226,185,90,.35);
   }
-  .lines{
-    position:absolute;inset:0;opacity:.5;
-    background-image:linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-    background-size:64px 100%;
-    mask-image:radial-gradient(60% 50% at 50% 0%,#000,transparent 75%);
-    -webkit-mask-image:radial-gradient(60% 50% at 50% 0%,#000,transparent 75%);
+  .brand span { letter-spacing: .22em; font-size: .85rem; color: #d9d2bf; }
+  .online {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.03);
+    font-size: .68rem; letter-spacing: .18em; color: var(--muted);
   }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2ee59d; box-shadow: 0 0 0 0 rgba(46,229,157,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(46,229,157,0); } 100% { box-shadow: 0 0 0 0 rgba(46,229,157,0); } }
 
-  .wrap{position:relative;z-index:2;width:100%;max-width:560px;margin:0 auto;padding:0 18px}
+  /* hero */
+  .hero { text-align: center; margin: 34px 0 26px; }
+  .tag {
+    display: inline-block; padding: 11px 20px; border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: .7rem; letter-spacing: .22em; color: var(--gold2);
+    background: rgba(226,185,90,.05);
+  }
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.1; margin: 24px 0 14px;
+    font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(180deg, #fff6dc, var(--gold2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { color: var(--muted); line-height: 1.65; margin: 0 6px; font-size: 1rem; }
+  .rule { width: 80px; height: 1px; margin: 28px auto 0; background: linear-gradient(90deg, transparent, var(--gold2), transparent); }
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 2px 0;margin-bottom:44px;
+  /* cards */
+  .list { display: grid; gap: 18px; margin-top: 30px; }
+  .card {
+    position: relative; padding: 22px; border-radius: 22px;
+    background: linear-gradient(180deg, #151d33, var(--card));
+    border: 1px solid rgba(255,255,255,.06);
+    box-shadow: 0 18px 50px rgba(0,0,0,.45);
+    opacity: 0; transform: translateY(14px);
+    animation: up .6s ease forwards;
   }
-  .brand{display:flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#c9cfdb;font-weight:600}
-  .mark{
-    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
-    background:linear-gradient(145deg,var(--gold2),var(--gold3));
-    color:#1a1305;font-size:13px;font-weight:800;letter-spacing:0;
-    box-shadow:0 6px 16px -6px rgba(232,196,119,.7);
+  .card::before {
+    content: ""; position: absolute; left: 14%; right: 14%; top: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent);
   }
-  .live{
-    display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;
-    color:#9aa3b2;text-transform:uppercase;
-    border:1px solid var(--line);border-radius:999px;padding:6px 11px;
-    background:rgba(255,255,255,.02);
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .num {
+    flex: none; width: 56px; height: 56px; border-radius: 16px;
+    display: grid; place-items: center; font-size: 1.5rem; font-weight: 600; color: #3a2a08;
+    background: linear-gradient(145deg, var(--gold1), var(--gold3));
+    box-shadow: 0 8px 24px rgba(226,185,90,.28);
   }
-  .live i{width:6px;height:6px;border-radius:50%;background:#3ddc97;box-shadow:0 0 9px #3ddc97;animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .head h2 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 600; }
+  .meta { font-size: .72rem; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  ul { list-style: none; padding: 0; margin: 20px 0 22px; display: grid; gap: 13px; }
+  li { display: flex; gap: 12px; align-items: center; color: #d6d9e3; font-size: .97rem; }
+  li svg { flex: none; width: 18px; height: 18px; stroke: var(--gold2); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ---------- hero ---------- */
-  .hero{text-align:center;margin-bottom:34px}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
-    color:var(--gold);border:1px solid rgba(232,196,119,.24);
-    background:rgba(232,196,119,.06);padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  .btn {
+    position: relative; overflow: hidden;
+    width: 100%; border: 0; cursor: pointer; font: inherit; font-size: 1.08rem; font-weight: 600;
+    padding: 17px 20px; border-radius: 14px; color: #2b1f06;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: linear-gradient(100deg, var(--gold1), var(--gold2) 55%, var(--gold3));
+    box-shadow: 0 12px 30px rgba(226,185,90,.28);
+    transition: transform .12s ease, box-shadow .2s;
   }
-  h1{
-    font-size:clamp(30px,8.4vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.028em;
-    background:linear-gradient(180deg,#ffffff 0%,#f6e7c6 55%,#c9a662 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:14px;
+  .btn:active { transform: scale(.98); }
+  .btn::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg); animation: shine 3.6s infinite;
   }
-  .lead{font-size:14px;color:var(--dim);max-width:380px;margin:0 auto;line-height:1.65}
-  .divider{
-    width:44px;height:1px;margin:22px auto 0;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6;
-  }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .btn span { text-align: center; line-height: 1.25; }
+  .btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ---------- cards ---------- */
-  .cards{display:flex;flex-direction:column;gap:14px}
+  .foot { margin-top: 28px; text-align: center; color: #6f7690; font-size: .9rem; display: flex; justify-content: center; gap: 9px; align-items: center; }
+  .foot svg { width: 16px; height: 16px; stroke: #6f7690; fill: none; stroke-width: 2; }
 
-  .ch{
-    position:relative;overflow:hidden;
-    background:linear-gradient(180deg,var(--panel2),var(--panel));
-    border:1px solid var(--line);border-radius:18px;
-    padding:18px 18px 16px;
-    box-shadow:0 24px 50px -30px rgba(0,0,0,.95);
-    animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
-    transition:border-color .25s, transform .25s;
+  /* steps sheet */
+  #sheetWrap { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(4,6,12,.72); backdrop-filter: blur(3px); }
+  #sheetWrap.show { display: flex; }
+  .sheet {
+    position: relative; width: 100%; max-width: 480px;
+    padding: 20px 16px 16px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #161f38, #0e1428);
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+    text-align: center;
+    opacity: 0; transform: scale(.95); animation: pop .25s ease forwards;
   }
-  .ch::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(232,196,119,.55),transparent);
-    opacity:.7;
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  .x {
+    position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; cursor: pointer;
+    border-radius: 10px; background: rgba(255,255,255,.07); color: #dfe3f0; font-size: 1.2rem; line-height: 1;
   }
-  .ch:hover{border-color:rgba(232,196,119,.3);transform:translateY(-2px)}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .lockbox {
+    width: 50px; height: 50px; margin: 0 auto 10px; border-radius: 15px; display: grid; place-items: center; font-size: 1.4rem;
+    background: linear-gradient(145deg, #2a2347, #1a1633); border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(226,185,90,.18);
+  }
+  .sheet h3 { margin: 0 0 4px; font-size: 1.1rem; line-height: 1.25; font-weight: 600;
+    background: linear-gradient(180deg, #fff6dc, var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sheet .lead { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+  .steps { display: grid; gap: 7px; margin-bottom: 12px; text-align: left; }
+  .step { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02); font-size: .88rem; color: #e6e8f1; }
+  .step b { flex: none; width: 26px; height: 26px; border-radius: 8px; font-size: .8rem; display: grid; place-items: center; font-weight: 600; color: #3a2a08; background: linear-gradient(145deg, var(--gold1), var(--gold3)); }
+  .help { margin-top: 10px; color: var(--muted); font-size: .8rem; }
+  #go { padding: 12px 16px; font-size: .98rem; border-radius: 12px; }
+  .help a { color: var(--gold2); font-weight: 600; cursor: pointer; text-decoration: underline; }
 
-  .ch-head{display:flex;align-items:center;gap:13px;margin-bottom:15px}
-  .num{
-    flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    font-size:14px;font-weight:700;letter-spacing:-.02em;color:#1a1305;
-    background:linear-gradient(145deg,#f7e3b4,#d9b56a 60%,#b98f3f);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px -10px rgba(232,196,119,.8);
-    font-variant-numeric:tabular-nums;
+  .how { width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(226,185,90,.07); color: var(--gold1); font: inherit; cursor: pointer; }
+  .how:active { transform: scale(.98); }
+  .play { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .65rem; padding-left: 2px; color: #3a2a08; background: linear-gradient(145deg, var(--gold1), var(--gold3)); }
+  .how-t { text-align: left; line-height: 1.25; }
+  .how-t b { display: block; font-size: .92rem; font-weight: 600; }
+  .how-t small { display: block; font-size: .75rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; opacity: 1; transform: none; }
+    .btn::after, .dot { animation: none; }
+    .sheet { animation: none; transform: none; opacity: 1; }
   }
-  .ch-title{font-size:14.5px;font-weight:650;letter-spacing:-.012em;line-height:1.35;text-wrap:balance}
-  .ch-title .nw{white-space:nowrap}
-  .ch-sub{font-size:11px;color:#89909e;letter-spacing:.07em;text-transform:uppercase;margin-top:4px}
-
-  .ch-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-  .ch-list li{
-    display:flex;align-items:flex-start;gap:9px;
-    font-size:13px;color:#b7bec9;line-height:1.5;
-  }
-  .ch-list svg{flex:0 0 15px;margin-top:1.5px}
-
-  .cta{
-    position:relative;overflow:hidden;
-    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-    border:0;cursor:pointer;padding:14px 18px;border-radius:12px;
-    font-family:inherit;font-size:14.5px;font-weight:680;letter-spacing:.01em;color:#1a1305;
-    background:linear-gradient(135deg,#f7e3b4 0%,#e8c477 45%,#cfa757 100%);
-    box-shadow:0 14px 28px -16px rgba(232,196,119,.85);
-    transition:transform .15s ease, box-shadow .2s ease, filter .2s;
-  }
-  .cta:hover{filter:brightness(1.05);box-shadow:0 18px 34px -16px rgba(232,196,119,.95)}
-  .cta:active{transform:scale(.985)}
-  .cta svg{transition:transform .2s}
-  .cta:hover svg{transform:translateX(3px)}
-
-  .foot{
-    margin-top:26px;text-align:center;font-size:11.5px;color:#767e8d;
-    display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.02em;
-  }
-  .foot svg{opacity:.7}
-
-  /* ---------- verify overlay ---------- */
-  .ov{
-    position:fixed;inset:0;z-index:50;display:none;
-    align-items:center;justify-content:center;padding:22px;
-    background:rgba(5,6,8,.86);
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  }
-  .ov.show{display:flex;animation:fade .25s ease both}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-
-  .vcard{
-    width:100%;max-width:380px;text-align:center;
-    background:linear-gradient(180deg,#13161c,#0d0f13);
-    border:1px solid var(--line2);border-radius:22px;
-    padding:32px 24px 26px;
-    box-shadow:0 40px 90px -40px #000;
-    animation:pop .35s cubic-bezier(.2,.8,.2,1) both;
-  }
-  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-
-  .ring{width:86px;height:86px;margin:0 auto 22px;position:relative}
-  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-  .ring circle{fill:none;stroke-width:5;stroke-linecap:round}
-  .trk{stroke:rgba(255,255,255,.08)}
-  .bar{stroke:url(#gold);transition:stroke-dashoffset .2s linear}
-  .ring .pct{
-    position:absolute;inset:0;display:grid;place-items:center;
-    font-size:18px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#e9edf5;
-  }
-  .ring.done .pct{color:#3ddc97;font-size:22px}
-  .ring.done .bar{stroke:#3ddc97}
-
-  .vcard h2{font-size:17px;font-weight:650;letter-spacing:-.01em;margin-bottom:7px}
-  .vcard p{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:22px}
-
-  .steps{text-align:left;display:flex;flex-direction:column;gap:10px}
-  .step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#78808f;transition:color .3s}
-  .step .dot{
-    width:16px;height:16px;border-radius:50%;flex:0 0 16px;
-    border:1.5px solid rgba(255,255,255,.16);display:grid;place-items:center;transition:all .3s;
-  }
-  .step .dot::after{content:"";width:4px;height:4px;border-radius:50%;background:transparent;transition:all .3s}
-  .step.on{color:#dfe4ec}
-  .step.on .dot{border-color:var(--gold);box-shadow:0 0 10px rgba(232,196,119,.45)}
-  .step.on .dot::after{background:var(--gold)}
-  .step.ok{color:#9aa2b1}
-  .step.ok .dot{border-color:#3ddc97;background:rgba(61,220,151,.12)}
-  .step.ok .dot::after{
-    width:6px;height:3px;border-left:1.5px solid #3ddc97;border-bottom:1.5px solid #3ddc97;
-    background:transparent;border-radius:0;transform:rotate(-45deg) translateY(-1px);
-  }
-
-  .verr{display:none;margin-top:16px;font-size:12.5px;color:#ff8f8f;line-height:1.6}
-  .verr.show{display:block}
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
-  }
-
-  .shake{animation:shake .4s}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
-<div class="bg">
-  <div class="glow g1"></div>
-  <div class="glow g2"></div>
-  <div class="lines"></div>
-  <div class="grain"></div>
-</div>
-
 <div class="wrap">
-  <div class="topbar">
-    <div class="brand"><span class="mark">✦</span>Private Access</div>
-    <div class="live"><i></i>Online now</div>
+  <div class="top">
+    <div class="brand"><div class="logo">✦</div><span>PRIVATE ACCESS</span></div>
+    <div class="online"><i class="dot"></i>ONLINE NOW</div>
   </div>
 
-  <header class="hero">
-    <div class="eyebrow">Curated · Verified · Daily</div>
-    <h1>Premium Quality Content</h1>
-    <p class="lead">Hand-picked channels with real value. No spam, no filler — just clean, high-quality content delivered on Telegram.</p>
-    <div class="divider"></div>
-  </header>
+  <section class="hero">
+    <div class="tag">SSC · RAILWAY · DAILY</div>
+    <h1>Premium Content Channels</h1>
+    <p class="sub">Premium Batches, mock tests and study material for SSC CGL, CHSL, MTS, Railway and Steno, delivered daily on Telegram.</p>
+    <div class="rule"></div>
+  </section>
 
-  <main class="cards" id="cards"></main>
+  <div class="list" id="list"></div>
 
   <div class="foot">
-    <svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    Links are protected &amp; verified before opening
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+    Links are protected before opening
   </div>
 </div>
 
-<!-- verification overlay -->
-<div class="ov" id="ov">
-  <div class="vcard" id="vcard">
-    <div class="ring" id="ring">
-      <svg viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f7e3b4"/>
-            <stop offset="100%" stop-color="#cfa757"/>
-          </linearGradient>
-        </defs>
-        <circle class="trk" cx="50" cy="50" r="42"/>
-        <circle class="bar" id="bar" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
-      </svg>
-      <div class="pct" id="pct">0%</div>
-    </div>
-
-    <h2 id="vtitle">Verifying your link</h2>
-    <p id="vsub">Hold on a moment — we're making sure this link is safe before opening it.</p>
-
+<div id="sheetWrap">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button type="button" class="x" id="close" aria-label="Close">&times;</button>
+    <div class="lockbox">🔒</div>
+    <h3 id="sheetTitle">Unlock Content</h3>
+    <p class="lead">Ek chhota verification poora karo.</p>
     <div class="steps">
-      <div class="step" id="s1"><span class="dot"></span><span>Checking link integrity</span></div>
-      <div class="step" id="s2"><span class="dot"></span><span>Securing your session</span></div>
-      <div class="step" id="s3"><span class="dot"></span><span>Preparing destination</span></div>
+      <div class="step"><b>1</b>Continue dabao</div>
+      <div class="step"><b>2</b>Varification Poora kro</div>
+      <div class="step"><b>3</b>Last me 3rd step par Telegram Channel ka link milega, Join kr lena</div>
     </div>
-
-    <div class="verr" id="verr"></div>
+    <button type="button" class="btn" id="go">Continue</button>
+    <button type="button" class="how" id="tut"><span class="play">&#9654;</span><span class="how-t"><b>How To Verify?</b><small>Ye Video dekh lo</small></span></button>
   </div>
 </div>
 
 <script>
 (function () {
-  "use strict";
-
-  /* =========================================================
-     CHANNEL LIST
-     Naya card add karna ho -> isi array me ek aur object add karo.
-     Destination yahan nahi hai: wo server side (api/gate.js) me
-     env var se aata hai. Isliye page ke source / DevTools console
-     me url kahin nahi milega.
-     ========================================================= */
+  /* ===== CHANNELS: yahin naye links add hote hain =====
+     t = card title, m = chhoti line, l = link (base64 encoded) */
   var CHANNELS = [
-    {
-      n: "1",
-      title: "Premium Telegram Channel - 1",
-      sub: "Private · Daily drops",
-      lines: [
-        "Exclusive premium posts, zero spam",
-        "Instant access — one tap to join",
-        "Verified & safe delivery"
-      ]
-    }
+    { t: 'Premium Telegram Channel - 1', m: 'Private · Daily drops', l: 'aHR0cHM6Ly92cGxpbmsuaW4vNTRpWg==' },
+    { t: 'Premium Telegram Channel - 2', m: 'Private · Daily drops', b: 'RBE CGL T-2 MOCK TESTS', l: 'aHR0cHM6Ly92cGxpbmsuaW4vM2RCbQ==' },
+    { t: 'Premium Telegram Channel - 3', m: 'Private · Daily drops', b: 'Aman Sir Mains Batch', l: 'aHR0cHM6Ly92cGxpbmsuaW4vT1NJd3l1' },
+    { t: 'Premium Telegram Channel - 4', m: 'Private · Daily drops', b: 'The Pundits 75 Days Challenge Practice Mock Tests', l: 'aHR0cHM6Ly92cGxpbmsuaW4vQjhZTDl0' }
   ];
 
-  function check() {
-    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-  }
+  /* Tutorial video link (base64). Yahan tutorial video ka link (base64) aayega */
+  var TUTORIAL = 'aHR0cHM6Ly90Lm1lL0hvd190b19vcGVuX1ZQX2xpbms=';
 
-  /* ---- render cards ---- */
-  var host = document.getElementById("cards");
+  var FEATURES = ['Exclusive posts, zero spam', 'Safe & secure delivery'];
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function url(i) { return atob(CHANNELS[i].l); }
+
+  var list = document.getElementById('list');
   CHANNELS.forEach(function (c, i) {
-    var el = document.createElement("article");
-    el.className = "ch";
-    el.style.animationDelay = (i * 70) + "ms";
-    el.innerHTML =
-      '<div class="ch-head">' +
-        '<div class="num">' + c.n + '</div>' +
-        '<div>' +
-          '<div class="ch-title">' + c.title.replace(/ - (\d+)$/, ' <span class="nw">- $1</span>') + '</div>' +
-          '<div class="ch-sub">' + c.sub + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<ul class="ch-list">' +
-        c.lines.map(function (l) { return '<li>' + check() + '<span>' + l + '</span></li>'; }).join("") +
-      '</ul>' +
-      '<button class="cta" type="button" data-i="' + i + '">' +
-        '<span>Continue</span>' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-      '</button>';
-    host.appendChild(el);
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.style.animationDelay = (i * 0.12) + 's';
+
+    var head = document.createElement('div');
+    head.className = 'head';
+    var num = document.createElement('div');
+    num.className = 'num';
+    num.textContent = i + 1;
+    var box = document.createElement('div');
+    var h2 = document.createElement('h2');
+    h2.textContent = c.t;
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = c.m;
+    box.appendChild(h2); box.appendChild(meta);
+    head.appendChild(num); head.appendChild(box);
+
+    var ul = document.createElement('ul');
+    FEATURES.forEach(function (f) {
+      var li = document.createElement('li');
+      li.innerHTML = CHECK;
+      li.appendChild(document.createTextNode(f));
+      ul.appendChild(li);
+    });
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn';
+    var lbl = document.createElement('span');
+    lbl.textContent = 'Open Content' + (c.b ? ' (' + c.b + ')' : '');
+    btn.appendChild(lbl);
+    btn.insertAdjacentHTML('beforeend', ARROW);
+    btn.addEventListener('click', function () { openViewer(i); });
+
+    card.appendChild(head); card.appendChild(ul); card.appendChild(btn);
+    list.appendChild(card);
   });
 
-  /* ---- verify flow ---- */
-  var ov = document.getElementById("ov"),
-      vcard = document.getElementById("vcard"),
-      ring = document.getElementById("ring"),
-      bar = document.getElementById("bar"),
-      pct = document.getElementById("pct"),
-      vtitle = document.getElementById("vtitle"),
-      vsub = document.getElementById("vsub"),
-      verr = document.getElementById("verr"),
-      steps = [document.getElementById("s1"), document.getElementById("s2"), document.getElementById("s3")],
-      C = 263.9, TOTAL = 3.0, tick = null, running = false;
-
-  var automated = !!(navigator.webdriver) ||
-                  /HeadlessChrome|PhantomJS|SlimerJS/i.test(navigator.userAgent) ||
-                  (window.callPhantom || window._phantom);
-
-  function setStep(i, cls) { if (steps[i]) steps[i].className = "step " + cls; }
-
-  function reset() {
-    clearInterval(tick);
-    running = false;
-    ring.classList.remove("done");
-    vcard.classList.remove("shake");
-    verr.classList.remove("show");
-    verr.textContent = "";
-    pct.style.color = "";
-    pct.textContent = "0%";
-    bar.style.strokeDashoffset = String(C);
-    vtitle.textContent = "Verifying your link";
-    vsub.textContent = "Hold on a moment — we're making sure this link is safe before opening it.";
-    steps.forEach(function (s) { if (s) s.className = "step"; });
+  var sheet = document.getElementById('sheetWrap');
+  var cur = 0;
+  function openViewer(i) {
+    cur = i;
+    document.getElementById('sheetTitle').textContent = 'Unlock ' + CHANNELS[i].t;
+    sheet.classList.add('show');
+    document.body.style.overflow = 'hidden';
   }
-
-  function fail(msg) {
-    clearInterval(tick);
-    running = false;
-    pct.textContent = "!";
-    pct.style.color = "#ff8f8f";
-    verr.textContent = msg;
-    verr.classList.add("show");
-    vcard.classList.add("shake");
-    vtitle.textContent = "Can't verify here";
-    vsub.textContent = "Open the link straight from the original message instead.";
+  function closeSheet() {
+    sheet.classList.remove('show');
+    document.body.style.overflow = '';
   }
-
-  function start() {
-    if (running) return;
-    running = true;
-    reset();
-    ov.classList.add("show");
-
-    var t0 = Date.now(), done = false;
-
-    tick = setInterval(function () {
-      var p = Math.min((Date.now() - t0) / 1000 / TOTAL, 1);
-
-      bar.style.strokeDashoffset = String(C * (1 - p));
-      pct.textContent = Math.round(p * 100) + "%";
-
-      if (p > 0.08) setStep(0, p >= 0.42 ? "ok" : "on");
-      if (p > 0.46) setStep(1, p >= 0.78 ? "ok" : "on");
-      if (p > 0.80) setStep(2, "on");
-
-      if (p >= 1 && !done) {
-        done = true;
-        clearInterval(tick);
-
-        if (automated) {
-          fail("Verification didn't pass. Please open the original link on your phone.");
-          return;
-        }
-
-        setStep(2, "ok");
-        ring.classList.add("done");
-        pct.textContent = "✓";
-        vtitle.textContent = "Link verified";
-        vsub.textContent = "Taking you through now…";
-
-        /* /start ek 2-minute ka signed pass deta hai, phir /go khulta hai.
-           Destination sirf server ko pata hai + pass expire ho jata hai,
-           isliye address bar se URL copy karke share karna bekaar hai. */
-        setTimeout(function () {
-          try { history.replaceState(null, "", location.pathname); } catch (e) {}
-          location.href = "/api/start";
-        }, 120);
-      }
-    }, 60);
-  }
-
-  host.addEventListener("click", function (e) {
-    var b = e.target.closest(".cta");
-    if (!b) return;
-    start();
+  document.getElementById('close').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  document.getElementById('go').addEventListener('click', function () {
+    window.location.href = url(cur);
+  });
+  document.getElementById('tut').addEventListener('click', function () {
+    if (!TUTORIAL) return;
+    var t = atob(TUTORIAL);
+    var w = window.open(t, '_blank', 'noopener');
+    if (!w) { window.location.href = t; }
   });
 
-  /* light deterrents — cosmetic only */
-  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  document.addEventListener("dragstart", function (e) { e.preventDefault(); });
-  document.addEventListener("keydown", function (e) {
-    var k = (e.key || "").toLowerCase();
-    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && (k === "i" || k === "j" || k === "c")) || (e.metaKey && e.altKey && k === "i")) {
-      e.preventDefault();
-    }
+  ['contextmenu', 'dragstart', 'selectstart', 'copy'].forEach(function (e) {
+    document.addEventListener(e, function (ev) { ev.preventDefault(); });
   });
 })();
 </script>
