@@ -159,6 +159,11 @@
   .how-t { text-align: left; line-height: 1.25; }
   .how-t b { display: block; font-size: .92rem; font-weight: 600; }
   .how-t small { display: block; font-size: .75rem; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: -2px 0 16px; }
+  .chip { padding: 8px 16px; border-radius: 999px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid; }
+  .c1 { color: #5df0c2; border-color: rgba(93,240,194,.45); background: linear-gradient(100deg, rgba(93,240,194,.14), rgba(56,189,248,.12)); text-shadow: 0 0 14px rgba(93,240,194,.45); }
+  .c2 { color: #d2b0ff; border-color: rgba(210,176,255,.45); background: linear-gradient(100deg, rgba(210,176,255,.15), rgba(244,114,182,.12)); text-shadow: 0 0 14px rgba(210,176,255,.45); }
+  .c3 { color: #ff9db0; border-color: rgba(255,157,176,.45); background: linear-gradient(100deg, rgba(255,157,176,.15), rgba(251,146,60,.12)); text-shadow: 0 0 14px rgba(255,157,176,.4); }
   @media (prefers-reduced-motion: reduce) {
     .card { animation: none; opacity: 1; transform: none; }
     .btn::after, .dot { animation: none; }
@@ -176,6 +181,7 @@
   <section class="hero">
     <div class="tag">SSC · RAILWAY · DAILY</div>
     <h1>Premium Content Channels</h1>
+    <div class="badges"><span class="chip c1">Private Channel</span><span class="chip c2">Lifetime Validity</span><span class="chip c3">No Copyright Issue</span></div>
     <p class="sub">Premium Batches, mock tests and study material for SSC CGL, CHSL, MTS, Railway and Steno, delivered daily on Telegram.</p>
     <div class="rule"></div>
   </section>
@@ -210,9 +216,9 @@
      t = card title, m = chhoti line, l = link (base64 encoded) */
   var CHANNELS = [
     { t: 'Premium Telegram Channel - 1', m: 'Private · Daily drops', l: 'aHR0cHM6Ly92cGxpbmsuaW4vNTRpWg==' },
-    { t: 'Premium Telegram Channel - 2', m: 'Private · Daily drops', b: 'RBE CGL T-2 MOCK TESTS', l: 'aHR0cHM6Ly92cGxpbmsuaW4vM2RCbQ==' },
-    { t: 'Premium Telegram Channel - 3', m: 'Private · Daily drops', b: 'Aman Sir Mains Batch', l: 'aHR0cHM6Ly92cGxpbmsuaW4vT1NJd3l1' },
-    { t: 'Premium Telegram Channel - 4', m: 'Private · Daily drops', b: 'The Pundits 75 Days Challenge Practice Mock Tests', l: 'aHR0cHM6Ly92cGxpbmsuaW4vQjhZTDl0' }
+    { t: 'Premium Telegram Channel - 2', m: 'Private · Daily drops', l: 'aHR0cHM6Ly92cGxpbmsuaW4vM2RCbQ==' },
+    { t: 'Premium Telegram Channel - 3', m: 'Private · Daily drops', l: 'aHR0cHM6Ly92cGxpbmsuaW4vT1NJd3l1' },
+    { t: 'Premium Telegram Channel - 4', m: 'Private · Daily drops', l: 'aHR0cHM6Ly92cGxpbmsuaW4vQjhZTDl0' }
   ];
 
   /* Tutorial video link (base64). Yahan tutorial video ka link (base64) aayega */
