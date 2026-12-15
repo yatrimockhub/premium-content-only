@@ -1,8 +1,7 @@
 {
   "rewrites": [
     { "source": "/start", "destination": "/api/start" },
-    { "source": "/go", "destination": "/api/gate" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/go", "destination": "/api/gate" }
   ],
   "headers": [
     {
@@ -13,14 +12,6 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
-    },
-    {
-      "source": "/go",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
-    },
-    {
-      "source": "/start",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
     }
   ]
 }
